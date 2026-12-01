@@ -150,5 +150,11 @@ def seances():
                            salle3=seances_salle3)
 
 
+
+@app.route('/form', methods=['GET', 'POST'])
+def formulaire():
+    return render_template('formulaire.html')
+
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
+

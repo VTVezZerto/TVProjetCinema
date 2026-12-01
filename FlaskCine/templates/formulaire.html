@@ -1,0 +1,52 @@
+{% extends 'base_admin.html' %}
+
+{% block titre %}Ajouter un film - Gestion du Cinéma Multiplexe du Castor{% endblock %}
+
+{% block contenu %}
+    <h1 class="mb-4">Ajouter un nouveau film</h1>
+
+    <form method="POST">
+        <!-- Titre du film avec zone de texte -->
+        <div class="mb-3">
+            <label for="titre" class="form-label">Titre du film</label>
+            <input type="text" class="form-control" id="titre" name="titre" required>
+        </div>
+
+        <!-- Durée en minutes -->
+        <div class="mb-3">
+            <label for="duree" class="form-label">Durée (en minutes)</label>
+            <input type="number" class="form-control" id="duree" name="duree" min="1" step="1" required>
+        </div>
+
+        <!-- Langue  -->
+        <div class="mb-3">
+            <label for="langue" class="form-label">Langue</label>
+            <select class="form-select" id="langue" name="langue" required>
+                <option value="" selected disabled>Choisir une langue...</option>
+                <option value="VF">VF (Version Française)</option>
+                <option value="VOSTFR">VOSTFR (Version Originale Sous-Titrée)</option>
+                <option value="VO">VO (Version Originale)</option>
+            </select>
+        </div>
+
+        <!-- Interdiction moins de 16 ans checklist -->
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="interdiction" name="interdiction" value="16">
+            <label class="form-check-label" for="interdiction">Interdit aux moins de 16 ans</label>
+        </div>
+
+        <!-- Résumé -->
+        <div class="mb-3">
+            <label for="resume" class="form-label">Résumé</label>
+            <textarea class="form-control" id="resume" name="resume" rows="4"></textarea>
+        </div>
+
+        <!-- Affiche  -->
+        <div class="mb-3">
+            <label for="affiche" class="form-label">Affiche (nom du fichier image)</label>
+            <input type="text" class="form-control" id="affiche" name="affiche" placeholder="ex: 12.jpg">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enregistrer le film</button>
+    </form>
+{% endblock %}
