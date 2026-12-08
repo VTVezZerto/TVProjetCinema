@@ -1,78 +1,51 @@
 {% extends 'base.html' %}
 
-{% block titre %}Séances - Cinéma Multiplexe du Castor{% endblock %}
+{% block titre %}Salle {{ numSalle }} - Cinéma Multiplexe du Castor{% endblock %}
 
 {% block contenu %}
-    <!-- salle 1 -->
-    <h1 class="border border-green">Salle 1</h1>
-    <h6 class="border border-green">Prochaines séances</h6>
-
-    {% if salle1 %}
-    <div class="row text-center py-3">
-        {% for seance in salle1 %}
-        <div class="col-4 mb-4">
-            <a href="{{ url_for('details_film', id_film=seance['id_film']) }}">
-                <img src="{{ url_for('static', filename='img/' ~ seance['id_film'] ~ '.jpg') }}"
-                     class="img-fluid mb-2" alt="{{ seance['titre'] }}">
-            </a>
-            <div class="p-2 bg-light border rounded">
-                <strong>{{ seance['titre'] }}</strong><br>
-                <span class="text-muted">{{ seance['heure'] }} ({{ seance['langue'] }})</span>
-            </div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div class="border-start border-primary border-4 ps-3">
+            <h1 class="h2 mb-0">Salle {{ numSalle }}</h1>
+            <p class="lead mb-1">Vous avez choisi la salle numéro {{ numSalle }}</p>
+            <h6 class="text-muted mb-0">Prochaines séances</h6>
         </div>
-        {% endfor %}
+
+        <div class="btn-group mt-2 mt-sm-0" role="group" aria-label="Choix de la salle">
+            {% for i in [1, 2, 3] %}
+                <a href="{{ url_for('seances', numSalle=i) }}"
+                   class="btn {{ 'bg-primary-subtle text-primary-emphasis border-primary-subtle fw-semibold' if numSalle == i else 'btn-outline-primary' }}">
+                    Salle {{ i }}
+                </a>
+            {% endfor %}
+        </div>
     </div>
+
+    {% if seances %}
+        <div class="row g-4 text-center py-2">
+            {% for seance in seances %}
+                <div class="col-12 col-sm-6 col-md-4">
+                    <div class="card h-100 shadow-sm border-primary-subtle">
+                        <a href="{{ url_for('details_film', id_film=seance['id_film']) }}">
+                            <img src="{{ url_for('static', filename='img/' ~ seance['id_film'] ~ '.jpg') }}"
+                                 class="card-img-top img-fluid"
+                                 style="height: 420px; object-fit: cover;"
+                                 alt="{{ seance['titre'] }}">
+                        </a>
+                        <div class="card-body bg-primary-subtle">
+                            <h5 class="card-title mb-1 text-primary-emphasis">{{ seance['titre'] }}</h5>
+                            <p class="card-text text-muted small mb-0">
+                                {{ seance['heure'] }} <span class="badge bg-primary">{{ seance['langue'] }}</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
     {% else %}
-    <div class="alert alert-info">Aucune séance programmée en Salle 1.</div>
+        <div class="alert alert-primary">Aucune séance programmée en Salle {{ numSalle }}.</div>
     {% endif %}
 
-    <!-- salle 2 -->
-    <h1 class="border border-green mt-4">Salle 2</h1>
-    <h6 class="border border-green">Prochaines séances</h6>
-
-    {% if salle2 %}
-    <div class="row text-center py-3">
-        {% for seance in salle2 %}
-        <div class="col-4 mb-4">
-            <a href="{{ url_for('details_film', id_film=seance['id_film']) }}">
-                <img src="{{ url_for('static', filename='img/' ~ seance['id_film'] ~ '.jpg') }}"
-                     class="img-fluid mb-2" alt="{{ seance['titre'] }}">
-            </a>
-            <div class="p-2 bg-light border rounded">
-                <strong>{{ seance['titre'] }}</strong><br>
-                <span class="text-muted">{{ seance['heure'] }} ({{ seance['langue'] }})</span>
-            </div>
-        </div>
-        {% endfor %}
+    <div class="mt-4">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-primary">← Revenir à l'accueil</a>
     </div>
-    {% else %}
-    <div class="alert alert-info">Aucune séance programmée en Salle 2.</div>
-    {% endif %}
-
-    <!-- salle 3 -->
-    <h1 class="border border-green mt-4">Salle 3</h1>
-    <h6 class="border border-green">Prochaines séances</h6>
-
-    {% if salle3 %}
-    <div class="row text-center py-3">
-        {% for seance in salle3 %}
-        <div class="col-4 mb-4">
-            <a href="{{ url_for('details_film', id_film=seance['id_film']) }}">
-                <img src="{{ url_for('static', filename='img/' ~ seance['id_film'] ~ '.jpg') }}"
-                     class="img-fluid mb-2" alt="{{ seance['titre'] }}">
-            </a>
-            <div class="p-2 bg-light border rounded">
-                <strong>{{ seance['titre'] }}</strong><br>
-                <span class="text-muted">{{ seance['heure'] }} ({{ seance['langue'] }})</span>
-            </div>
-        </div>
-        {% endfor %}
-    </div>
-    {% else %}
-    <div class="alert alert-info">Aucune séance programmée en Salle 3.</div>
-    {% endif %}
-
-    <h6 class="border border-green mt-4">
-        <a href="/">Revenir à l'accueil</a>
-    </h6>
 {% endblock %}
