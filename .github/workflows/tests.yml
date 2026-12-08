@@ -18,7 +18,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: flaskCine
+        working-directory: FlaskCine
 
     steps:
       - name: Recuperer le code
@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: "pip"
-          cache-dependency-path: flaskCine/requirements.txt
+          cache-dependency-path: FlaskCine/requirements.txt
 
       - name: Installer les dependances
         run: pip install -r requirements.txt
