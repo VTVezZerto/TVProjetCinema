@@ -1,47 +1,8 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Cinéma Multiplexe du Castor</title>
-    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-</head>
-<body>
+{% extends 'base.html' %}
 
+{% block titre %}Accueil - Cinéma Multiplexe du Castor{% endblock %}
 
-<header class="bg-black">
-    <img src="{{ url_for('static', filename='img/banner.png') }}" class="img-fluid" alt="Bannière">
-</header>
-
-
-<nav class="menu-container">
-    <details class="menu-item">
-
-        <summary class="navbar bg-primary-subtle p-3 d-flex justify-content-start gap-2 flex">
-            <span class="navbar-toggler-icon" style="width: 1.5em; height: 1.5em;"></span>Menu
-        </summary>
-
-        <ul class="submenu">
-            <nav class="navbar bg-primary-subtle p-3 d-flex justify-content-start gap-2">
-
-                <a href="/" class="btn bg-primary-subtle text-center p-3 text-decoration-none d-inline-flex align-items-center gap-2" role="button">
-                    <span class="navbar-toggler-icon" style="width: 1.5em; height: 1.5em;"></span>Accueil
-                </a>
-
-                <a href="/seances" class="btn bg-primary-subtle text-center p-3 text-decoration-none d-inline-flex align-items-center gap-2" role="button">
-                    Séances
-                </a>
-            </nav>
-        </ul>
-
-    </details>
-</nav>
-
-
-<div class="container my-4">
-
+{% block contenu %}
     <h2>Cinéma multiplexe du Castor</h2>
 
     <h1>Prochaine séance</h1>
@@ -87,17 +48,7 @@
     </div>
     {% endif %}
 
-</div>
-
-<div class="container my-4">
-    <h6><a href="/seances">Voir toutes les séances de la semaine</a></h6>
-</div>
-
-<footer class="footer p-3 bg-dark text-white text-center">
-    BTS Ciel de Simone de Beauvoir - TOURET Valentin
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        crossorigin="anonymous"></script>
-</body>
-</html>
+    <div class="my-4">
+        <h6><a href="/seances">Voir toutes les séances de la semaine</a></h6>
+    </div>
+{% endblock %}
